@@ -1,0 +1,549 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sun Burger - Fast food à Compiègne. Tacos, burgers, frites et service à emporter ou livraison.">
+  <meta name="author" content="Sun Burger">
+  <title>Sun Burger | Fast Food à Compiègne</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #fff;
+      color: #222;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f3a82b, #f75f2d);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.3rem;
+    }
+    .nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    .nav a {
+      color: #333;
+      transition: color 0.25s ease;
+    }
+    .nav a:hover {
+      color: #f75f2d;
+    }
+    .hero {
+      background: linear-gradient(180deg, rgba(247,95,45,0.92), rgba(243,168,43,0.92)), url('https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 100px 0 80px;
+    }
+    .hero-content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+      align-items: center;
+      gap: 40px;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 4vw, 4.2rem);
+      line-height: 1.02;
+      margin-bottom: 24px;
+    }
+    .hero-text {
+      max-width: 620px;
+      font-size: 1.05rem;
+      margin-bottom: 30px;
+      opacity: 0.92;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: #fff;
+      color: #f75f2d;
+      box-shadow: 0 12px 30px rgba(255,137,79,0.18);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.22);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    .stat-card span {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 8px;
+    }
+    .stat-card strong {
+      font-size: 1.6rem;
+      color: #fff;
+    }
+    main {
+      padding: 70px 0 100px;
+    }
+    .section {
+      margin-bottom: 70px;
+    }
+    .section h2 {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      position: relative;
+      display: inline-block;
+    }
+    .section h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 70px;
+      height: 4px;
+      background: #f75f2d;
+      border-radius: 999px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .overview-card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .overview-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .overview-card-body {
+      padding: 28px;
+    }
+    .overview-card-body h3 {
+      margin-bottom: 14px;
+      color: #111;
+    }
+    .overview-card-body p {
+      color: #555;
+      margin-bottom: 16px;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tag {
+      padding: 8px 14px;
+      background: #f8f0e0;
+      color: #ad5d30;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .menu-card {
+      background: #fcfcfc;
+      border: 1px solid #eee;
+      border-radius: 22px;
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.08);
+    }
+    .menu-card h3 {
+      margin-bottom: 12px;
+      color: #f75f2d;
+    }
+    .menu-card p {
+      color: #555;
+      margin-bottom: 18px;
+    }
+    .menu-card .price {
+      font-weight: 700;
+      color: #111;
+    }
+    .reviews-grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 30px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 22px;
+      border: 1px solid #eee;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+    .review-card h4 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    .review-card .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #888;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .review-card p {
+      color: #444;
+      line-height: 1.7;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) 380px;
+      gap: 32px;
+      align-items: start;
+    }
+    .contact-details {
+      display: grid;
+      gap: 20px;
+    }
+    .contact-item {
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid #eee;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+      display: grid;
+      gap: 12px;
+    }
+    .contact-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #444;
+      margin-bottom: 6px;
+    }
+    .contact-item span {
+      color: #666;
+      font-size: 0.98rem;
+    }
+    .contact-card {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid #eee;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.06);
+    }
+    .contact-card iframe {
+      width: 100%;
+      min-height: 360px;
+      border: 0;
+    }
+    footer {
+      padding: 40px 0 20px;
+      text-align: center;
+      color: #666;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff7ed;
+      color: #f05c22;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid #fcdbb8;
+      font-weight: 700;
+      margin-right: 12px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-top: 20px;
+      color: #555;
+    }
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+    .meta-row span i {
+      color: #f75f2d;
+    }
+    @media (max-width: 960px) {
+      .hero-content, .overview-grid, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav {
+        display: none;
+      }
+      header {
+        padding: 0 0 0 0;
+      }
+      .topbar {
+        justify-content: space-between;
+      }
+    }
+    @media (max-width: 620px) {
+      .hero {
+        padding: 80px 0 60px;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      .section h2 {
+        font-size: 2rem;
+      }
+      .meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <a class="brand" href="#home">
+        <span class="brand-icon">☀</span>
+        <span>Sun Burger</span>
+      </a>
+      <nav class="nav">
+        <a href="#home">Accueil</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-content">
+      <div>
+        <p class="badge"><i class="fas fa-fire"></i> 4.4 / 5 · 527 avis</p>
+        <h1 class="hero-title">Sun Burger - Fast Food & Tacos à Compiègne</h1>
+        <p class="hero-text">Tacos double, burgers, frites et plats rapides à savourer sur place, à emporter ou en livraison. Ouvert à 11h30 pour vous régaler à midi.</p>
+        <div class="hero-actions">
+          <a href="#menu" class="btn-primary">Voir le menu</a>
+          <a href="#contact" class="btn-secondary">Nous contacter</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span>Prix moyen</span>
+            <strong>€10–20</strong>
+          </div>
+          <div class="stat-card">
+            <span>Types de service</span>
+            <strong>Dine-in · Takeaway · Livraison</strong>
+          </div>
+          <div class="stat-card">
+            <span>Adresse</span>
+            <strong>37 Rue Notre Dame de Bon Secours, 60200 Compiègne</strong>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80" alt="Assiette de burger et tacos Sun Burger">
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section" id="overview">
+      <div class="overview-grid">
+        <div class="overview-card">
+          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" alt="Burger croustillant">
+          <div class="overview-card-body">
+            <h3>Fast Food local</h3>
+            <p>Sun Burger propose un fast food moderne à Compiègne, avec des tacos généreux, des plats frais et un service convivial. Idéal pour un déjeuner rapide ou un dîner sur le pouce.</p>
+            <div class="tag-list">
+              <span class="tag">Fast food</span>
+              <span class="tag">Tacos</span>
+              <span class="tag">Burgers</span>
+              <span class="tag">Livraison</span>
+            </div>
+          </div>
+        </div>
+        <div class="overview-card">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80" alt="Tacos double">
+          <div class="overview-card-body">
+            <h3>Ambiance conviviale</h3>
+            <p>L’établissement est apprécié pour son ambiance propre et agréable. Le personnel est accueillant, ce qui fait de Sun Burger une adresse repérée par les habitants et les visiteurs.</p>
+            <div class="tag-list">
+              <span class="tag">Accueil</span>
+              <span class="tag">Propre</span>
+              <span class="tag">Rapide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>Menu populaire</h2>
+      <p>Découvrez nos plats phares sélectionnés pour leur goût authentique et leur qualité.</p>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <h3>Tacos Double</h3>
+          <p>Le best-seller : double portion généreuse, parfaitement assaisonnée et garnie de fromage fondant.</p>
+          <div class="price">€12.90</div>
+        </article>
+        <article class="menu-card">
+          <h3>Tacos Simple</h3>
+          <p>Version plus légère du tacos, idéale si vous voulez un repas rapide sans compromis sur le goût.</p>
+          <div class="price">€9.50</div>
+        </article>
+        <article class="menu-card">
+          <h3>Chicken Tenders</h3>
+          <p>Filets de poulet croustillants servis avec une sauce blanche maison et des mozza sticks.</p>
+          <div class="price">€11.50</div>
+        </article>
+        <article class="menu-card">
+          <h3>Frites Maison</h3>
+          <p>Accompagnement croustillant, préparé avec soin pour compléter parfaitement votre burger ou tacos.</p>
+          <div class="price">€4.50</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2>Avis clients</h2>
+      <p>Les clients recommandent Sun Burger pour la qualité, le prix abordable et la rapidité du service.</p>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <h4>Arne Hardy</h4>
+          <div class="meta"><span><i class="fas fa-star"></i> 5.0</span><span>Il y a 1 an</span><span>Dine-in</span></div>
+          <p>« Meilleur fast food depuis longtemps et vraiment pas cher. Très agréable. »</p>
+        </div>
+        <div class="review-card">
+          <h4>Fahad Khalid</h4>
+          <div class="meta"><span><i class="fas fa-star"></i> 5.0</span><span>7 ans</span><span>Local Guide</span></div>
+          <p>« J’ai pris le Tacos double, extrêmement savoureux. Client satisfait. »</p>
+        </div>
+        <div class="review-card">
+          <h4>Thomas</h4>
+          <div class="meta"><span><i class="fas fa-star"></i> 5.0</span><span>6 ans</span><span>Local Guide</span></div>
+          <p>« Très bon French Tacos ! »</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2>Contact & Informations</h2>
+      <p>Toutes les informations pour venir déguster vos plats préférés chez Sun Burger.</p>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <div class="contact-item">
+            <strong>Adresse</strong>
+            <span>37 Rue Notre Dame de Bon Secours, 60200 Compiègne, France</span>
+          </div>
+          <div class="contact-item">
+            <strong>Téléphone</strong>
+            <span><a href="tel:+33951424613">+33 9 51 42 46 13</a></span>
+          </div>
+          <div class="contact-item">
+            <strong>Horaires</strong>
+            <span>Fermé, ouvre à 11h30</span>
+          </div>
+          <div class="contact-item">
+            <strong>Prix moyen</strong>
+            <span>€10–20 par personne</span>
+          </div>
+          <div class="contact-item">
+            <strong>Services</strong>
+            <span>Sur place · À emporter · Livraison</span>
+          </div>
+        </div>
+        <div class="contact-card">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2266.8369321212616!2d2.8230666!3d49.4173526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e7d7a98c90cf09%3A0x45d952148291e995!2sCoiffeur%20barbier%20Le-SIXTY-60!5e0!3m2!1sen!2sfr!4v1645865142518!5m2!1sen!2sfr" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Sun Burger — Fast Food à Compiègne. Développé localement.</p>
+    </div>
+  </footer>
+</body>
+</html>
